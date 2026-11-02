@@ -34,7 +34,7 @@ export function SideA() {
       <Section id="parcours" title="Parcours" width="full">
         <ol className="jobs">
           {experiences.map((job) => (
-            <li key={job.id} className="job glass">
+            <li key={job.id} className="job">
               {/* Décoratif : l'entreprise est nommée dans le titre. */}
               {job.logo === undefined ? null : (
                 <span
@@ -77,7 +77,7 @@ export function SideA() {
         <h3 className="eyebrow schools__title">Formation</h3>
         <ol className="schools">
           {education.map((entry) => (
-            <li key={entry.id} className="school glass">
+            <li key={entry.id} className="school">
               {entry.logo === undefined ? null : (
                 <span className="school__logo">
                   <img src={entry.logo} alt="" decoding="async" />
@@ -92,7 +92,7 @@ export function SideA() {
       </Section>
 
       <Section id="competences" title="Compétences" width="full">
-        <div className="skills glass">
+        <div className="skills">
           {skillGroups.map((group) => (
             <div key={group.id} className="skills__group">
               <h3 className="eyebrow">{group.label}</h3>
@@ -109,7 +109,7 @@ export function SideA() {
       </Section>
 
       <Section id="contact" title="Contact" width="full">
-        <div className="contact glass">
+        <div className="contact">
           <p className="contact__lead">{profile.availability}</p>
           {email === undefined ? null : (
             <a className="contact__email" href={email.href}>

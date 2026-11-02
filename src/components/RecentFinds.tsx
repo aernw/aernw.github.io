@@ -85,7 +85,7 @@ export function RecentFinds({ items }: RecentFindsProps) {
         {shown.map((item) => (
           <li
             key={item.id}
-            className={`find find--${item.kind} glass${isMusicFind(item) ? ' find--clickable' : ''}`}
+            className={`find find--${item.kind}${isMusicFind(item) ? ' find--clickable' : ''}`}
             onClick={() => openMusicFind(item)}
             onKeyDown={(event) => {
               if (!isMusicFind(item) || (event.key !== 'Enter' && event.key !== ' ')) return

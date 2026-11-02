@@ -39,8 +39,8 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding: 1.25rem 1.25rem 1.75rem;
-  border-radius: 2.25rem;
+  padding: 0 0 1.75rem;
+  border-bottom: 1px solid var(--hairline);
   transition: translate var(--duration) var(--ease-out);
 }
 
@@ -73,7 +73,7 @@
   width: 100%;
   aspect-ratio: 1;
   object-fit: cover;
-  border-radius: 1rem;
+  border-radius: 0.5rem;
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
 }
 

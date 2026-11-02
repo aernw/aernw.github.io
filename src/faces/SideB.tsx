@@ -38,7 +38,7 @@ export function SideB() {
       <Section id="appris" title="Ce que j'ai appris en tant que développeur" width="full">
         <ol className="lessons">
           {lessons.map((lesson, index) => (
-            <li key={lesson.id} className="lesson glass">
+            <li key={lesson.id} className="lesson">
               <span className="lesson__number" aria-hidden="true">
                 {pad(index + 1)}
               </span>
