@@ -57,7 +57,7 @@ export function Player({ side, active, progress }: PlayerProps) {
   const progressStyle = { '--progress': progress.toFixed(4) } as CSSProperties
 
   return (
-    <div ref={rootRef} className="player">
+    <div ref={rootRef} className={`player${open ? ' player--open' : ''}`}>
       {open ? (
         <div className="player__toc" id={listId}>
           <p className="player__toc-title">Sommaire · {album.name}</p>

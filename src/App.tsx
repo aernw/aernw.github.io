@@ -15,14 +15,11 @@ const FLIP_DURATION_MS = 260
 
 function Faces() {
   const { side, flip } = useSide()
-
-  // Face réellement affichée : elle change après le fondu sortant, pas pendant.
   const [renderedSide, setRenderedSide] = useState<Side>(side)
   const [flipping, setFlipping] = useState(false)
   const isFirstRender = useRef(true)
 
   useEffect(() => {
-    // Au premier rendu il n'y a rien à faire disparaître.
     if (isFirstRender.current) {
       isFirstRender.current = false
       return
@@ -42,8 +39,6 @@ function Faces() {
 
     const timer = window.setTimeout(() => {
       setRenderedSide(side)
-      // Les deux faces n'ont ni les mêmes sections ni la même hauteur : rester
-      // à la position de scroll précédente laisserait au milieu de nulle part.
       window.scrollTo({ top: 0 })
       setFlipping(false)
     }, FLIP_DURATION_MS)

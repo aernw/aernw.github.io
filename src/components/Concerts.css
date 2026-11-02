@@ -13,10 +13,94 @@
   color: var(--accent);
 }
 
-.concerts__list {
+.concerts__viewport {
+  position: relative;
+  min-width: 0;
+}
+
+.concerts__viewport::before,
+.concerts__viewport::after {
+  position: absolute;
+  top: 0;
+  bottom: 1rem;
+  z-index: 2;
+  width: 2.5rem;
+  pointer-events: none;
+  content: '';
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  background: var(--ground);
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease);
+}
+
+.concerts__viewport--can-scroll-left::before,
+.concerts__viewport--can-scroll-right::after {
+  opacity: 1;
+}
+
+.concerts__viewport::before {
+  left: 0;
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0%, transparent 100%);
+}
+
+.concerts__viewport::after {
+  right: 0;
+  -webkit-mask-image: linear-gradient(270deg, #000 0%, transparent 100%);
+  mask-image: linear-gradient(270deg, #000 0%, transparent 100%);
+}
+
+.concerts__scroll-hint {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(30rem, 100%), 1fr));
+  place-items: center;
+  width: 2rem;
+  height: 3rem;
+  transform: translateY(-50%);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  font-weight: 700;
+  pointer-events: none;
+  text-shadow: 0 1px 8px var(--ground);
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease);
+}
+
+.concerts__viewport--can-scroll-left .concerts__scroll-hint--left,
+.concerts__viewport--can-scroll-right .concerts__scroll-hint--right {
+  opacity: 1;
+}
+
+.concerts__scroll-hint--left {
+  left: 0.25rem;
+}
+
+.concerts__scroll-hint--right {
+  right: 0.25rem;
+}
+
+.concerts__list {
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, 12.25rem);
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 1.25rem) / 2);
   gap: 1.25rem;
+  overflow-x: auto;
+  padding: 0.25rem 0.25rem 1rem;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+}
+
+.concerts__list > li {
+  min-width: 0;
+  scroll-snap-align: start;
 }
 
 /*

@@ -32,7 +32,6 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
   gap: var(--space-3);
-  /* Le disque sort par le haut des cartes musique : on lui garde la place. */
   padding-top: var(--space-4);
 }
 
@@ -45,8 +44,19 @@
   transition: translate var(--duration) var(--ease-out);
 }
 
+.find--clickable {
+  cursor: pointer;
+}
+
+.find--clickable:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
 @media (hover: hover) {
-  .find:not(.find--musique):hover {
+  .find:not(.find--album):not(.find--single):hover,
+  .find--album:hover,
+  .find--single:hover {
     translate: 0 -4px;
   }
 }
@@ -71,7 +81,6 @@
   background: linear-gradient(135deg, var(--art-3), var(--art-2) 60%, var(--art-4));
 }
 
-/* Le disque attend derrière la pochette, centré sur elle. */
 .find__disc {
   position: absolute;
   inset: 0;
@@ -79,7 +88,8 @@
 }
 
 @media (hover: hover) {
-  .find--musique:hover .find__disc {
+  .find--album:hover .find__disc,
+  .find--single:hover .find__disc {
     transform: translateY(-28%);
   }
 }
@@ -96,8 +106,14 @@
   letter-spacing: -0.03em;
 }
 
-.find__title a {
+.find__title a,
+.find__title button {
   color: inherit;
+}
+
+.find__title button {
+  font: inherit;
+  text-align: left;
 }
 
 .find__by {

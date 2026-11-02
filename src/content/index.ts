@@ -22,7 +22,7 @@ export type {
   AlbumSeries,
   FavouriteAlbum,
   FavouriteArtist,
-  FindKind,
+  MusicFind,
   RecentFind,
   SingleAlbum,
 } from './music'

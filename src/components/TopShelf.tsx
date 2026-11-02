@@ -97,10 +97,10 @@ function Credits({ release }: { readonly release: AlbumRelease }) {
 
 interface AlbumPanelProps {
   readonly album: FavouriteAlbum
-  readonly rank: number
-  readonly previous: number
-  readonly next: number
-  readonly onStep: (delta: number) => void
+  readonly previous?: number
+  readonly next?: number
+  readonly onStep?: (delta: number) => void
+  readonly closeOnRight?: boolean
   readonly onClose: () => void
 }
 
@@ -108,7 +108,7 @@ interface AlbumPanelProps {
  * L'album ouvert. Pour une série, des vignettes passent d'un volume à l'autre :
  * le vinyle ressort, et les crédits suivent.
  */
-function AlbumPanel({ album, previous, next, onStep, onClose }: AlbumPanelProps) {
+export function AlbumPanel({ album, previous, next, onStep, closeOnRight = false, onClose }: AlbumPanelProps) {
   const [volume, setVolume] = useState(0)
   const releases = releasesOf(album)
   const release = releases[volume] ?? releases[0]
@@ -116,14 +116,16 @@ function AlbumPanel({ album, previous, next, onStep, onClose }: AlbumPanelProps)
 
   return (
     <div className="top-dialog__panel glass">
-      <div className="top-dialog__nav">
-        <button type="button" onClick={() => onStep(-1)} aria-label={`Album précédent : ${previous}`}>
-          <span aria-hidden="true">‹</span>
-        </button>
-        <button type="button" onClick={() => onStep(1)} aria-label={`Album suivant : ${next}`}>
-          <span aria-hidden="true">›</span>
-        </button>
-      </div>
+      {previous === undefined || next === undefined || onStep === undefined ? null : (
+        <div className="top-dialog__nav">
+          <button type="button" onClick={() => onStep(-1)} aria-label={`Album précédent : ${previous}`}>
+            <span aria-hidden="true">‹</span>
+          </button>
+          <button type="button" onClick={() => onStep(1)} aria-label={`Album suivant : ${next}`}>
+            <span aria-hidden="true">›</span>
+          </button>
+        </div>
+      )}
 
       {/* La clé rejoue la sortie du vinyle à chaque changement de volume. */}
       <div className="top-dialog__art" key={volume}>
@@ -170,7 +172,11 @@ function AlbumPanel({ album, previous, next, onStep, onClose }: AlbumPanelProps)
 
       </div>
 
-      <button type="button" className="top-dialog__close" onClick={onClose}>
+      <button
+        type="button"
+        className={`top-dialog__close${closeOnRight ? ' top-dialog__close--right' : ''}`}
+        onClick={onClose}
+      >
         <span aria-hidden="true">×</span>
         <span className="visually-hidden">Fermer</span>
       </button>
@@ -265,7 +271,6 @@ export function TopShelf({ albums, artists }: TopShelfProps) {
           <AlbumPanel
             key={current.id}
             album={current}
-            rank={open + 1}
             previous={wrap(open - 1) + 1}
             next={wrap(open + 1) + 1}
             onStep={step}

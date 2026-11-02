@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import type { Concert } from '../content'
 import './Concerts.css'
@@ -23,63 +24,88 @@ function monthLine(concert: Concert): string {
 }
 
 /**
- * Les concerts, en billets groupés par année. Le fond du billet est l'affiche
- * ou une photo de l'artiste ; le talon, à droite, porte la date. Un concert à
- * venir passe en tête et s'allume aux couleurs de l'accent.
+ * Les concerts, en billets dans un rail horizontal. Le fond du billet est
+ * l'affiche ou une photo de l'artiste ; le talon, à droite, porte la date.
+ * Un concert à venir passe en tête et s'allume aux couleurs de l'accent.
  */
 export function Concerts({ items }: ConcertsProps) {
+  const listRef = useRef<HTMLUListElement>(null)
+  const [scrollState, setScrollState] = useState({ left: false, right: false })
   const today = new Date().toISOString().slice(0, 10)
   const sorted = [...items].sort((a, b) => b.date.localeCompare(a.date))
   const upcoming = sorted.filter((concert) => (concert.endDate ?? concert.date) >= today)
   const past = sorted.filter((concert) => (concert.endDate ?? concert.date) < today)
 
-  const years = new Map<string, Concert[]>()
-  for (const concert of past) {
-    const year = parts(concert.date).year
-    years.set(year, [...(years.get(year) ?? []), concert])
-  }
+  const allConcerts = [...upcoming].sort((a, b) => a.date.localeCompare(b.date)).concat(past)
 
-  const groups: [string, readonly Concert[]][] = [
-    ...(upcoming.length > 0 ? [['À venir', [...upcoming].reverse()] as [string, Concert[]]] : []),
-    ...years.entries(),
-  ]
+  useLayoutEffect(() => {
+    const list = listRef.current
+    if (list === null) return
+
+    const updateScrollState = () => {
+      const maxScroll = list.scrollWidth - list.clientWidth
+      const edgeTolerance = 4
+      setScrollState({
+        left: list.scrollLeft > edgeTolerance,
+        right: maxScroll > edgeTolerance && maxScroll - list.scrollLeft > edgeTolerance,
+      })
+    }
+
+    updateScrollState()
+    const frame = window.requestAnimationFrame(updateScrollState)
+    list.addEventListener('scroll', updateScrollState, { passive: true })
+    const observer = new ResizeObserver(updateScrollState)
+    observer.observe(list)
+    observer.observe(list.parentElement ?? list)
+
+    return () => {
+      window.cancelAnimationFrame(frame)
+      list.removeEventListener('scroll', updateScrollState)
+      observer.disconnect()
+    }
+  }, [allConcerts.length])
 
   return (
     <div className="concerts">
-      {groups.map(([label, list]) => (
-        <section key={label} className="concerts__year" aria-label={label}>
-          <h3 className="concerts__label">{label}</h3>
-          <ul className="concerts__list">
-            {list.map((concert) => {
-              const date = parts(concert.date)
-              const isUpcoming = upcoming.includes(concert)
-              const style = concert.image === undefined ? undefined : ({ '--ticket-image': `url("${concert.image}")` } as CSSProperties)
+      <div
+        className={`concerts__viewport${scrollState.left ? ' concerts__viewport--can-scroll-left' : ''}${scrollState.right ? ' concerts__viewport--can-scroll-right' : ''}`}
+      >
+        <span className="concerts__scroll-hint concerts__scroll-hint--left" aria-hidden="true">
+          &lt;
+        </span>
+        <ul ref={listRef} className="concerts__list" aria-label="Tous les concerts">
+          {allConcerts.map((concert) => {
+            const date = parts(concert.date)
+            const isUpcoming = upcoming.includes(concert)
+            const style = concert.image === undefined ? undefined : ({ '--ticket-image': `url("${concert.image}")` } as CSSProperties)
 
-              return (
-                <li
-                  key={concert.id}
-                  className={`ticket${concert.image === undefined ? ' ticket--plain' : ''}${isUpcoming ? ' ticket--upcoming' : ''}`}
-                  style={style}
-                >
-                  <div className="ticket__main">
-                    <span className="ticket__tags">
-                      {isUpcoming ? <span className="ticket__tag ticket__tag--upcoming">À venir</span> : null}
-                      <span className="ticket__tag">{concert.kind}</span>
-                    </span>
-                    <span className="ticket__title">{concert.title}</span>
-                    <span className="ticket__venue">{concert.venue}</span>
-                  </div>
-                  <time className="ticket__stub" dateTime={concert.date}>
-                    <span className="ticket__day">{date.day}</span>
-                    <span className="ticket__month">{monthLine(concert)}</span>
-                    <span className="ticket__yr">{date.year}</span>
-                  </time>
-                </li>
-              )
-            })}
-          </ul>
-        </section>
-      ))}
+            return (
+              <li
+                key={concert.id}
+                className={`ticket${concert.image === undefined ? ' ticket--plain' : ''}${isUpcoming ? ' ticket--upcoming' : ''}`}
+                style={style}
+              >
+                <div className="ticket__main">
+                  <span className="ticket__tags">
+                    {isUpcoming ? <span className="ticket__tag ticket__tag--upcoming">À venir</span> : null}
+                    <span className="ticket__tag">{concert.kind}</span>
+                  </span>
+                  <span className="ticket__title">{concert.title}</span>
+                  <span className="ticket__venue">{concert.venue}</span>
+                </div>
+                <time className="ticket__stub" dateTime={concert.date}>
+                  <span className="ticket__day">{date.day}</span>
+                  <span className="ticket__month">{monthLine(concert)}</span>
+                  <span className="ticket__yr">{date.year}</span>
+                </time>
+              </li>
+            )
+          })}
+        </ul>
+        <span className="concerts__scroll-hint concerts__scroll-hint--right" aria-hidden="true">
+          &gt;
+        </span>
+      </div>
     </div>
   )
 }

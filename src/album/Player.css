@@ -9,7 +9,24 @@
   bottom: max(1.25rem, env(safe-area-inset-bottom));
   z-index: 50;
   width: min(40rem, calc(100% - 1.5rem));
-  transform: translateX(-50%);
+  transform: translateX(-50%) scale(0.78);
+  transform-origin: center bottom;
+  transition: transform var(--duration) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .player:hover,
+  .player:focus-within,
+  .player--open {
+    transform: translateX(-50%) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .player {
+    transform: translateX(-50%);
+    transition: none;
+  }
 }
 
 .player__bar,

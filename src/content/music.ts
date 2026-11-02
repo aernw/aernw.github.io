@@ -10,24 +10,23 @@
  * disparaissent.
  */
 
-/** Ce que contient une découverte : sert à l'étiquette et aux filtres. */
-export type FindKind = 'musique' | 'film' | 'série' | 'outil'
 
-export interface RecentFind {
+export type MusicFind = SingleAlbum & {
+  readonly kind: 'album' | 'single'
+}
+
+type OtherFind = {
   readonly id: string
-  readonly kind: FindKind
+  readonly kind: 'film' | 'série' | 'outil' | 'projet'
   readonly title: string
-  /** Artiste, réalisateur·rice ou éditeur. */
   readonly by: string
   readonly year?: string
-  /** Une ou deux phrases : pourquoi tu le recommandes. */
   readonly note?: string
-  /** Image carrée, dans `public/covers/finds/`. Sans image, un dégradé la remplace. */
   readonly cover?: string
   readonly href?: string
 }
 
-export const recentFinds: readonly RecentFind[] = []
+export type RecentFind = MusicFind | OtherFind
 
 /** Une sortie : un album, ou un volume d'une série. */
 export interface AlbumRelease {
@@ -307,4 +306,51 @@ export const topArtists: readonly FavouriteArtist[] = [
   { id: 'ptite-soeur', name: 'Ptite Soeur', cover: '/covers/artists/ptite-soeur.webp' },
   { id: 'lancey-foux', name: 'Lancey Foux', cover: '/covers/artists/lancey-foux.webp' },
   { id: 'kid-cudi', name: 'Kid Cudi', cover: '/covers/artists/kid-cudi.webp' },
+]
+
+export const recentFinds: readonly RecentFind[] = [
+  {
+    id: 'allume',
+    kind: 'album',
+    artist: 'Realo & DEELEE S',
+    title: 'ALLUME',
+    released: '2025',
+    label: 'NEOUT & CY',
+    producers: ['Jack Palmer', 'Recklessboise', 'Realo', 'Kamanugue'],
+    features: ['Realo'],
+    note: 'J\'ai dévouvert cet album au arch club Paris et j\'ai beaucoup aimé les inspirations de la trap d\'Atlanta et de la plug.',
+    cover: '/covers/albums/allume.jpg',
+    href: 'https://open.spotify.com/...',
+  },
+  { id: 'birhakeim',
+    kind: 'single',
+    artist: 'Cherry Pie',
+    title: 'BIR HAKEIM',
+    released: '2026',
+    label: '',
+    producers: ['Sade adu', 'Stuart Matthewman', 'Sam Tiba', 'Cherry Pie'],
+    note: 'Un single qui sample la chason Jezebel de Sade, un titre magnifique qui montre tout le talent de Cherry Pie et qui a fait beaucoup de bruit sur les réseaux.',
+    cover: '/covers/albums/birhakeim.jpg',
+    href: 'https://open.spotify.com/intl-fr/album/4bXz2X0dtOv60AdBf1TcB9'
+  },
+  {
+    id: 'Asharchives',
+    kind: 'projet',
+    title: 'Asharchives',
+    by: '@ezasha',
+    year: '2026',
+    note: 'Un projet d\'archivage de discographies d\'artistes underground du soundcloud européen et américain. J\'ai récemment commencé à parler au développeur et contribuer au projet qui me plaît énormément.',
+    cover: '/covers/albums/asharchives.jpeg',
+    href: 'https://asharchives.com/'
+  },
+  {
+    id: 'rea',
+    kind: 'outil',
+    title: 'rea',
+    by: 'morluto',
+    year: '2026',
+    note: 'Un serveur MCP qui permet de reverse engineer des softwares et de les analyser.',
+    cover: '/covers/albums/rea.png',
+    href: 'https://github.com/morluto/rea'
+  }
 ]

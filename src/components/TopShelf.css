@@ -357,6 +357,11 @@
   background: color-mix(in srgb, var(--ink) 12%, transparent);
 }
 
+.top-dialog__close--right {
+  right: 1.25rem;
+  left: auto;
+}
+
 @media (max-width: 48rem) {
   .top-shelf {
     grid-template-columns: repeat(3, minmax(0, 1fr));
