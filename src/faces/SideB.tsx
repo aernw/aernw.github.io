@@ -53,8 +53,7 @@ export function SideB() {
     top: (
       <Section
         id="top"
-        title="Les albums et artistes qui m'ont marqués"
-        lead="Cliquez sur un disque pour le sortir de l'étagère."
+        title="Les projets et artistes qui m'ont marqués"
         width="full"
       >
         <TopShelf albums={topAlbums} artists={topArtists} />
@@ -62,7 +61,9 @@ export function SideB() {
     ),
 
     concerts: (
-      <Section id="concerts" title="Concerts" lead="Les concerts et festivals auxquels j'ai participé." width="full">
+      <Section id="concerts" title="Concerts"
+        width="full"
+      >
         <Concerts items={concerts} />
       </Section>
     ),
@@ -71,7 +72,6 @@ export function SideB() {
       <Section
         id="decouvertes"
         title="Mes découvertes récentes"
-        lead="Ce que j'ai découvert ces derniers temps et que je recommande."
         width="full"
       >
         <RecentFinds items={recentFinds} />

@@ -16,9 +16,9 @@
 .top-shelf {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: clamp(0.75rem, 2.5vw, 2.25rem);
-  padding: 0 clamp(0.5rem, 1.5vw, 1.5rem) 1.25rem;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: clamp(0.5rem, 1.5vw, 1.25rem);
+  padding: 0 clamp(0.35rem, 1vw, 1rem) 0.9rem;
 }
 
 .top-shelf::after {
@@ -27,7 +27,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  height: 1.25rem;
+  height: 0.9rem;
   border-radius: 0.5rem;
   background: var(--glass-fill);
   border: 1px solid var(--glass-edge);
@@ -115,20 +115,28 @@
 
 .top-artists {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
-  gap: var(--space-3) var(--space-1);
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: var(--space-3);
 }
 
 .top-artist {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.75rem;
   text-align: center;
 }
 
+.top-artist__button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  color: inherit;
+}
+
 .top-artist .cover {
-  width: max(100%, 6.5rem);
+  width: 100%;
   border-radius: 50%;
   box-shadow:
     0 0 0 2px color-mix(in srgb, var(--ink) 18%, transparent),
@@ -138,6 +146,25 @@
 .top-artist__name {
   font-size: var(--text-small);
   font-weight: 500;
+}
+
+.top-dialog__panel--artist {
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+}
+
+.top-dialog__artist-art {
+  width: min(100%, 20rem);
+}
+
+.top-dialog__artist-art .cover {
+  border-radius: 50%;
+}
+
+.top-dialog__artist-link {
+  display: inline-block;
+  margin-top: 1.25rem;
+  color: var(--accent);
+  font-weight: 600;
 }
 
 /* ── Album ouvert ─────────────────────────────────────────────── */
@@ -364,6 +391,10 @@
 
 @media (max-width: 48rem) {
   .top-shelf {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .top-artists {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 

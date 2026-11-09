@@ -17,7 +17,7 @@ export type MusicFind = SingleAlbum & {
 
 type OtherFind = {
   readonly id: string
-  readonly kind: 'film' | 'série' | 'outil' | 'projet'
+  readonly kind: 'film' | 'série' | 'clip' | 'outil' | 'projet'
   readonly title: string
   readonly by: string
   readonly year?: string
@@ -296,16 +296,21 @@ export interface FavouriteArtist {
 
 
 export const topArtists: readonly FavouriteArtist[] = [
-  { id: 'bladee', name: 'Bladee', cover: '/covers/artists/bladee.webp' },
-  { id: 'retro-x', name: 'Retro X', cover: '/covers/artists/retro-x.webp' },
-  { id: 'ecco2k', name: 'Ecco2k', cover: '/covers/artists/ecco2k.webp' },
-  { id: 'yung-lean', name: 'Yung Lean', cover: '/covers/artists/yung-lean.webp' },
-  { id: 'wasting-shit', name: 'wasting shit', cover: '/covers/artists/wasting-shit.webp' },
-  { id: 'yuri-online', name: 'Yuri Online', cover: '/covers/artists/yuri-online.webp' },
-  { id: 'thaiboy-digital', name: 'Thaiboy Digital', cover: '/covers/artists/thaiboy-digital.webp' },
-  { id: 'ptite-soeur', name: 'Ptite Soeur', cover: '/covers/artists/ptite-soeur.webp' },
-  { id: 'lancey-foux', name: 'Lancey Foux', cover: '/covers/artists/lancey-foux.webp' },
-  { id: 'kid-cudi', name: 'Kid Cudi', cover: '/covers/artists/kid-cudi.webp' },
+  { id: 'bladee',
+    name: 'Bladee',
+    note:'Mon artiste favori il représente énormément pour moi, il ne cesse d\'innover tous les ans et de sortir des projets toujours aussi symboliques et bien produits. J\'aime son style de rap unique, comment il arrive a faire réfléchir et grandir, sa capacité à créer avec son art des visuels et des univers uniques. Bladee est un artiste complet qui sait quasiment tout faire.',
+    cover: '/covers/artists/bladee.webp'
+  },
+  { id: 'ecco2k',
+    name: 'Ecco2k',
+    note: 'Bien que très peu actif, Ecco2k est une icone du paysage artistique underground. Il est à la fois aux visuels, à la production, au stylisme et à la musique du groupe Drain Gang. Il a un style unique et se démarque par sa voix angélique et ses production planantes.',
+    cover: '/covers/artists/ecco2k.webp'
+  },
+  { id: 'Triste Elie',
+    name: 'Triste Elie/Roswell',
+    note: 'Elie était un ami et un artiste qui m\'a beaucoup inspiré et aidé dans ma vie. Membre du collectif Westerlund qui a marqué le soundcloud français dans les années 2020, il a su se démarquer à la tête du groupe grâce à son talent unique en production et en chant qui laisse tout le monde d\'accord. Il a su forger son propre style reconaissable ce qui est assez rare dans le paysage soundcloud. Je me rappelle qu\'en 2021 juste après avoir arrêté, le jour de mon anniversaire il m\'a transmis un drumkit qui contenait tous ses projets, presets, et des unreleased sur lesquelles il m\'a dit de poser.',
+    cover: '/covers/artists/triste_elie.webp'
+  },
 ]
 
 export const recentFinds: readonly RecentFind[] = [
@@ -326,7 +331,7 @@ export const recentFinds: readonly RecentFind[] = [
     kind: 'single',
     artist: 'Cherry Pie',
     title: 'BIR HAKEIM',
-    released: '2026',
+    released: 'Sep 2026',
     label: '',
     producers: ['Sade adu', 'Stuart Matthewman', 'Sam Tiba', 'Cherry Pie'],
     note: 'Un single qui sample la chason Jezebel de Sade, un titre magnifique qui montre tout le talent de Cherry Pie et qui a fait beaucoup de bruit sur les réseaux.',
@@ -348,9 +353,29 @@ export const recentFinds: readonly RecentFind[] = [
     kind: 'outil',
     title: 'rea',
     by: 'morluto',
-    year: '2026',
+    year: 'Oct 2026',
     note: 'Un serveur MCP qui permet de reverse engineer des softwares et de les analyser.',
     cover: '/covers/albums/rea.png',
     href: 'https://github.com/morluto/rea'
+  },
+  {
+    id: 'Aldehydes and Ketones',
+    kind: 'clip',
+    title: 'Aldehydes and Ketones',
+    by: 'Ecco2k',
+    year: 'Oct 2026',
+    note: 'Un clip vidéo qui signe le grand retour d\'Ecco2k qui semble introduire un nouveau projet avec des visuels très travaillés et uniques comme à son habitude.',
+    cover: '/covers/albums/aldehydes-and-ketones.jpg',
+    href: 'https://www.youtube.com/watch?v=25A5Y0_qHCc'
+  },
+  {
+    id: 'Sky burial',
+    kind: 'clip',
+    title: 'Sky burial',
+    by: 'Ecco2k',
+    year: 'Nov 2026',
+    note: '2 semaines après la sortie d\'Aldehydes and Ketones, ce clip reprends la même matière visuelle et les symboles que le clip précédent.',
+    cover: '/covers/albums/sky-burial.jpg',
+    href: 'https://www.youtube.com/watch?v=Cdi2BECVxBk'
   }
 ]

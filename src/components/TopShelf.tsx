@@ -10,8 +10,8 @@ interface TopShelfProps {
   readonly artists: readonly FavouriteArtist[]
 }
 
-/** Albums par planche : trois rangées de cinq pour un top 15. */
-const PER_SHELF = 5
+/** Albums par planche : deux rangées compactes pour un top 15. */
+const PER_SHELF = 8
 
 /**
  * Au-delà de 12 producteurs (une mixtape en compte parfois des dizaines), seuls
@@ -104,6 +104,29 @@ interface AlbumPanelProps {
   readonly onClose: () => void
 }
 
+function ArtistPanel({ artist, onClose }: { readonly artist: FavouriteArtist; readonly onClose: () => void }) {
+  return (
+    <div className="top-dialog__panel top-dialog__panel--artist glass">
+      <button type="button" className="top-dialog__close top-dialog__close--right" onClick={onClose} aria-label="Fermer">
+        <span aria-hidden="true">×</span>
+      </button>
+      <div className="top-dialog__artist-art">
+        <Cover src={artist.cover} title={artist.name} subtitle={artist.name} alt="" />
+      </div>
+      <div>
+        <p className="top-dialog__rank">Artiste</p>
+        <h2 className="top-dialog__title" id="top-dialog-title">{artist.name}</h2>
+        {artist.note === undefined ? null : <p className="top-dialog__note">« {artist.note} »</p>}
+        {artist.href === undefined ? null : (
+          <a className="top-dialog__artist-link" href={artist.href} target="_blank" rel="noreferrer noopener">
+            Découvrir l’artiste
+          </a>
+        )}
+      </div>
+    </div>
+  )
+}
+
 /**
  * L'album ouvert. Pour une série, des vignettes passent d'un volume à l'autre :
  * le vinyle ressort, et les crédits suivent.
@@ -193,14 +216,15 @@ export function AlbumPanel({ album, previous, next, onStep, closeOnRight = false
 export function TopShelf({ albums, artists }: TopShelfProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const [open, setOpen] = useState<number | null>(null)
+  const [selectedArtist, setSelectedArtist] = useState<FavouriteArtist | undefined>()
   const current = open === null ? undefined : albums[open]
 
   useEffect(() => {
     const dialog = dialogRef.current
     if (dialog === null) return
-    if (open !== null && !dialog.open) dialog.showModal()
-    if (open === null && dialog.open) dialog.close()
-  }, [open])
+    if ((open !== null || selectedArtist !== undefined) && !dialog.open) dialog.showModal()
+    if (open === null && selectedArtist === undefined && dialog.open) dialog.close()
+  }, [open, selectedArtist])
 
   const shelves: FavouriteAlbum[][] = []
   for (let start = 0; start < albums.length; start += PER_SHELF) {
@@ -210,9 +234,11 @@ export function TopShelf({ albums, artists }: TopShelfProps) {
   const wrap = (index: number) => (index + albums.length) % albums.length
   const step = (delta: number) => setOpen((index) => (index === null ? null : wrap(index + delta)))
 
-  // Un clic sur le voile (le <dialog> lui-même, hors du panneau) referme.
   const handleBackdrop = (event: MouseEvent<HTMLDialogElement>) => {
-    if (event.target === event.currentTarget) setOpen(null)
+    if (event.target === event.currentTarget) {
+      setOpen(null)
+      setSelectedArtist(undefined)
+    }
   }
 
   return (
@@ -249,11 +275,13 @@ export function TopShelf({ albums, artists }: TopShelfProps) {
           <ol className="top-artists">
             {artists.map((artist, index) => (
               <li key={artist.id} className="top-artist">
-                <Cover src={artist.cover} title={artist.name} subtitle={artist.name} alt="" />
-                <span className="top-artist__name">
-                  <span className="visually-hidden">N° {index + 1} : </span>
-                  {artist.name}
-                </span>
+                <button type="button" className="top-artist__button" onClick={() => setSelectedArtist(artist)}>
+                  <Cover src={artist.cover} title={artist.name} subtitle={artist.name} alt="" />
+                  <span className="top-artist__name">
+                    <span className="visually-hidden">N° {index + 1} : </span>
+                    {artist.name}
+                  </span>
+                </button>
               </li>
             ))}
           </ol>
@@ -264,17 +292,25 @@ export function TopShelf({ albums, artists }: TopShelfProps) {
         ref={dialogRef}
         className="top-dialog"
         aria-labelledby="top-dialog-title"
-        onClose={() => setOpen(null)}
+        onClose={() => {
+          setOpen(null)
+          setSelectedArtist(undefined)
+        }}
         onClick={handleBackdrop}
       >
-        {current === undefined || open === null ? null : (
+        {selectedArtist !== undefined ? (
+          <ArtistPanel artist={selectedArtist} onClose={() => setSelectedArtist(undefined)} />
+        ) : current === undefined || open === null ? null : (
           <AlbumPanel
             key={current.id}
             album={current}
             previous={wrap(open - 1) + 1}
             next={wrap(open + 1) + 1}
             onStep={step}
-            onClose={() => setOpen(null)}
+            onClose={() => {
+              setOpen(null)
+              setSelectedArtist(undefined)
+            }}
           />
         )}
       </dialog>
