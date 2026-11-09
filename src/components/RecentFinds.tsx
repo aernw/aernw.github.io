@@ -121,7 +121,7 @@ export function RecentFinds({ items }: RecentFindsProps) {
     <>
       <div className="finds__groups">
         {GROUPS.map((group) => {
-          const groupItems = items.filter((item) => groupOf(item.kind) === group.id).toReversed()
+          const groupItems = items.filter((item) => groupOf(item.kind) === group.id).reverse()
           if (groupItems.length === 0) return null
           return (
             <section className="finds__group" key={group.id} aria-labelledby={`finds-${group.id}`}>
