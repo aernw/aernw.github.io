@@ -2,7 +2,7 @@ import type { Education, Experience, Profile, SkillGroup } from './types'
 
 export const profile: Profile = {
   name: 'Erwan Seytor',
-  title: 'Développeur fullstack',
+  title: 'Product Engineer',
   location: 'Paris, France',
   email: 'erwan.seytor@epitech.eu',
   availability: 'Heureux de participer à de nouveaux projets !',
@@ -20,44 +20,49 @@ export const profile: Profile = {
 export const experiences: readonly Experience[] = [
   {
     id: 'featuring',
-    role: 'Développeur fullstack',
+    role: 'Product Engineer — Web, Mobile & IA',
     company: 'Featuring',
     logo: 'experiences/featuring-logo.svg',
     logoBackground: '#0D1112',
     location: 'Paris',
     period: "09/2026 — aujourd'hui",
-    brief: 'Développeur d’une plateforme web et mobile qui vise à relier artistes et studios.',
+    brief: 'Seul développeur d’une marketplace web et mobile qui relie artistes et studios d’enregistrement, du design Figma à la mise en production.',
     summary:
-      "Design et déploiement de l’application mobile (iOS et Android)." +
-      " Développement de l'API REST et de la base de données." +
-      " Puis conception de la plateforme web des studios et de son assistant IA, Lyra.",
+      "Conception, développement et exploitation de tout le produit : application iOS et Android, plateforme web, API et infrastructure." +
+      " Je dessine les écrans sur Figma, je cadre les choix produit avec les fondateurs, puis je livre et j'opère en production.",
     highlights: [
-      "Refonte de toute l'interface de l'application iOS et Android : nouveau design system, parcours artiste et studio repensés, architecture React Native + Expo, déploiement sur App Store et Play Store",
-      "Lyra, assistant IA de réservation : un agent Mistral à outils qui comprend la demande d'un artiste, cherche dans le catalogue des studios, lit les plannings et prépare la réservation.",
-      'Plateforme web conçue sur Figma puis développée : espace studio (planning, réservations, équipe, finances) et réservation côté artiste, en ligne sur featuring.pro',
-      'Réservation et paiement de bout en bout avec Stripe : validation par le studio, Apple Pay et Google Pay, remboursements, reversements Stripe Connect',
+      "Application mobile 2.0 : refonte complète conçue sur Figma (55 écrans, nouveau design system), parcours artiste et studio repensés, React Native + Expo, publiée sur l'App Store et le Play Store",
+      "Lyra, assistant IA de réservation : un agent Mistral à outils qui comprend la demande d'un artiste, cherche dans le catalogue des studios, lit les plannings et prépare la réservation, en production sur le web et le mobile",
+      'Plateforme web conçue sur Figma puis développée : espace studio (planning, réservations, équipe et rôles, finances) et réservation côté artiste, en ligne sur featuring.pro',
+      'Réservation et paiement de bout en bout avec Stripe : validation par le studio, empreinte de carte, Apple Pay et Google Pay, remboursements, reversements Stripe Connect, packs d’heures, offres flash et pass Culture',
+      'Check-in des sessions par QR code (billet artiste, scanner studio) et synchronisation Google Calendar des disponibilités',
       "Correctifs d'un audit de sécurité de l'API : aucune donnée sensible renvoyée, validation de chaque requête, CORS restreint, webhooks Stripe traités une seule fois",
-      'Déploiement Docker sur VPS OVH via GitHub Actions, avec environnements dev et production',
+      "Intranet d'administration pour l'équipe Featuring : suivi des studios, des clients et des réservations",
+      'Infrastructure et qualité : Docker sur VPS OVH, CI/CD GitHub Actions, environnements dev, staging et production, plus de 280 fichiers de tests',
     ],
-    stack: ['Next.js', 'React Native', 'NestJS', 'Stripe', 'Mistral AI', 'Expo', 'MySQL', 'Docker', 'GitHub Actions'],
+    stack: ['Next.js', 'React Native', 'Expo', 'NestJS', 'TypeORM', 'MySQL', 'Stripe', 'Mistral AI', 'Figma', 'Docker', 'GitHub Actions'],
   },
   {
     id: 'travelme',
-    role: 'Développeur fullstack',
+    role: 'Software Engineer — Refonte & migration de plateforme',
     company: 'Travel Me',
     logo: 'experiences/travelme-logo.webp',
     location: 'Paris',
     period: '09/2025 — 07/2026 (10 mois)',
-    brief: 'Migration d’une infrastructure fragmentée entre plusieurs fournisseurs vers une architecture unifiée sur AWS.',
+    brief: 'Conception et réalisation, seul, du nouvel intranet : maquettes, base de données, API, interface et migration vers AWS.',
     summary:
-      "Conception et pilotage de la migration : l'infrastructure, répartie entre AWS, Vercel, Firebase " +
-      'et OVH, est regroupée autour d’un backend centralisé.',
+      "Refonte complète de la plateforme interne qui coordonne les visites culturelles entre guides et résidences seniors." +
+      " J'ai conçu les maquettes et le modèle de données, puis développé et mis en production seul le produit qui remplace" +
+      ' un système éclaté entre Firebase, Vercel, AWS et OVH.',
     highlights: [
-      "Refonte complète de l'intranet de l'entreprise : UI modernisée, automatisation de l'intégration HubSpot et Tiime avec Make",
-      'Conception BDD et API REST (Django + MySQL) partagée sur 3 plateformes, en remplacement de Firebase',
-      'Améliorations UI/UX, déploiements AWS, migration Firebase, applications iOS et Android',
+      "Conception des maquettes du nouvel intranet et du modèle de données, puis développement de l'API (Django REST + PostgreSQL) et de l'interface (React, Vite, Tailwind)",
+      'Migration de Firebase vers PostgreSQL, avec une synchronisation Firestore automatisée chaque nuit pendant la transition',
+      'Métier : moteur de disponibilités et de réservation des visites, devis, quotas et facturation, support client',
+      'Intégrations HubSpot (organisations, deals, tâches), Tiime (facturation), Google Calendar, Gmail et Brevo, avec des scénarios Make',
+      'Déploiement : une même stack Docker Compose en dev, recette et production sur AWS EC2, livrée par GitHub Actions',
+      'Maintenance des plateformes existantes en parallèle (intranet, extranet, e-mails Firebase Functions), puis documentation de passation',
     ],
-    stack: ['React', 'Next.js', 'Django', 'AWS', 'PostgreSQL', 'Firebase', 'OVH', 'GitHub Actions', 'Make'],
+    stack: ['React', 'Django', 'PostgreSQL', 'AWS', 'Docker', 'Firebase', 'HubSpot', 'GitHub Actions', 'Make', 'Figma'],
   },
   {
     id: 'dilt',

@@ -9,6 +9,8 @@ import { SideB } from './faces/SideB'
 import { albums, profile } from './content'
 import type { Side } from './content'
 import './App.css'
+import './styles/tokens.css'
+import './styles/base.css'
 
 /** Durée du fondu au retournement du disque. Doit rester alignée sur App.css. */
 const FLIP_DURATION_MS = 260

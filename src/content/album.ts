@@ -49,7 +49,7 @@ export const albums: Readonly<Record<Side, Album>> = {
   a: {
     name: 'Pro',
     subtitle: profile.title,
-    coverLine: 'Développeur fullstack',
+    coverLine: 'Product Engineer',
     tracks: [
       {
         id: 'intro',

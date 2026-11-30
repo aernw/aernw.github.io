@@ -11,10 +11,11 @@ import './AlbumHero.css'
 /** Durée du demi-tour du disque avant de passer à l'autre côté. Alignée sur AlbumHero.css. */
 const TURN_MS = 560
 
-/** Libellés des deux côtés dans la barre du haut. */
-const SIDE_LABELS: Record<Side, string> = {
+/** Libellés des côtés dans la barre du haut. */
+const SIDE_LABELS: Record<'a' | 'b' | 'c', string> = {
   a: 'Mon profil',
   b: 'En savoir plus sur moi',
+  c: 'Test',
 }
 
 interface AlbumHeroProps {
@@ -76,6 +77,9 @@ export function AlbumHero({ side, active, onFlip }: AlbumHeroProps) {
               {SIDE_LABELS[key]}
             </button>
           ))}
+          <a className="album__side" href="?side=c">
+            {SIDE_LABELS.c}
+          </a>
         </nav>
 
         <nav className="album__links" aria-label="Liens">
