@@ -18,10 +18,10 @@ export const projects: readonly Project[] = [
     description:
       "Les producteurs de musique n'ont jamais eu de contrôle de versions. Le résultat, ce sont " +
       "des dossiers locaux remplis de fichiers, d'exports, de versions différentes. StemHub apporte le versionning, " +
-      'la résolution de conflits, l\'import de projets, et le suivi des différentes versions directement dans le DAW, via un plugin, avec une plateforme ' +
-      "web par-dessus.",
-    role: 'Contributeur principal — plugin C++, backend et plateforme web, en équipe de 6',
-    stack: ['TypeScript', 'Python', 'C++', 'CMake', 'Docker'],
+      "la résolution de conflits, l'import de projets, et le suivi des différentes versions depuis une application desktop " +
+      'qui fonctionne à côté du DAW, avec une plateforme web par-dessus.',
+    role: 'Contributeur principal — application desktop, backend et plateforme web, en équipe de 6',
+    stack: ['TypeScript', 'Electron', 'Python', 'Docker'],
     links: [
       { label: 'stemhub.fr', href: 'https://stemhub.fr' },
       { label: 'GitHub', href: 'https://github.com/stemhub-org/Stemhub' },
